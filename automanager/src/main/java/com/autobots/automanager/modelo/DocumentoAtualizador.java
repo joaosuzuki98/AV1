@@ -1,6 +1,7 @@
 package com.autobots.automanager.modelo;
 
 import java.util.List;
+import java.util.Objects;
 
 import com.autobots.automanager.entidades.Documento;
 
@@ -19,10 +20,19 @@ public class DocumentoAtualizador {
 	}
 
 	public void atualizar(List<Documento> documentos, List<Documento> atualizacoes) {
+		if (atualizacoes == null) {
+			return;
+		}
+		if (documentos == null) {
+			return;
+		}
 		for (Documento atualizacao : atualizacoes) {
+			if (atualizacao == null) {
+				continue;
+			}
 			for (Documento documento : documentos) {
 				if (atualizacao.getId() != null) {
-					if (atualizacao.getId() == documento.getId()) {
+					if (Objects.equals(atualizacao.getId(), documento.getId())) {
 						atualizar(documento, atualizacao);
 					}
 				}

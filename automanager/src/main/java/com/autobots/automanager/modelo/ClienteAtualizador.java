@@ -25,8 +25,18 @@ public class ClienteAtualizador {
 
 	public void atualizar(Cliente cliente, Cliente atualizacao) {
 		atualizarDados(cliente, atualizacao);
-		enderecoAtualizador.atualizar(cliente.getEndereco(), atualizacao.getEndereco());
-		documentoAtualizador.atualizar(cliente.getDocumentos(), atualizacao.getDocumentos());
-		telefoneAtualizador.atualizar(cliente.getTelefones(), atualizacao.getTelefones());
+		if (atualizacao.getEndereco() != null) {
+			if (cliente.getEndereco() == null) {
+				cliente.setEndereco(atualizacao.getEndereco());
+			} else {
+				enderecoAtualizador.atualizar(cliente.getEndereco(), atualizacao.getEndereco());
+			}
+		}
+		if (cliente.getDocumentos() != null) {
+			documentoAtualizador.atualizar(cliente.getDocumentos(), atualizacao.getDocumentos());
+		}
+		if (cliente.getTelefones() != null) {
+			telefoneAtualizador.atualizar(cliente.getTelefones(), atualizacao.getTelefones());
+		}
 	}
 }

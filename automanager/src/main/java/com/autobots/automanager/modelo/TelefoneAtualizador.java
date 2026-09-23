@@ -1,6 +1,7 @@
 package com.autobots.automanager.modelo;
 
 import java.util.List;
+import java.util.Objects;
 
 import com.autobots.automanager.entidades.Telefone;
 
@@ -19,10 +20,19 @@ public class TelefoneAtualizador {
 	}
 
 	public void atualizar(List<Telefone> telefones, List<Telefone> atualizacoes) {
+		if (atualizacoes == null) {
+			return;
+		}
+		if (telefones == null) {
+			return;
+		}
 		for (Telefone atualizacao : atualizacoes) {
+			if (atualizacao == null) {
+				continue;
+			}
 			for (Telefone telefone : telefones) {
 				if (atualizacao.getId() != null) {
-					if (atualizacao.getId() == telefone.getId()) {
+					if (Objects.equals(atualizacao.getId(), telefone.getId())) {
 						atualizar(telefone, atualizacao);
 					}
 				}
