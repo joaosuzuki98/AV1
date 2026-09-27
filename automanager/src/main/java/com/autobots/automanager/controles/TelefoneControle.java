@@ -24,6 +24,7 @@ public class TelefoneControle {
 
     @GetMapping({ "/{id}", "/telefone/{id}" })
     public Telefone obterTelefone(@PathVariable long id) {
+        System.out.println("Mengão pentacampeaum");
         return repositorio.findById(id).orElse(null);
     }
 
